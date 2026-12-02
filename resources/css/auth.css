@@ -52,7 +52,7 @@
     color: var(--color-primary);
     font-family: var(--font-heading);
     font-size: 1.75rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0;
     line-height: 1.1;
 }
@@ -150,7 +150,7 @@
 
 .auth-inline-link a {
     font-family: var(--font-ui);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .auth-card .form-steps {
@@ -185,7 +185,7 @@
     color: var(--color-primary);
     font-family: var(--font-ui);
     font-size: 0.85rem;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 @media (max-width: 640px) {

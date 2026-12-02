@@ -9,7 +9,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Profiel',
         'title' => 'Mijn account',
         'text' => 'Beheer je gebruikersnaam, contactgegevens en wachtwoord.',
     ])
@@ -77,7 +76,9 @@
         method="POST"
         action="{{ route('dashboard.profile.account.destroy') }}"
         class="dashboard-form dashboard-profile-form"
-        onsubmit="return confirm('Weet je zeker dat je je account wilt verwijderen? Dit kan niet ongedaan worden gemaakt.');"
+        data-confirm-title="Account verwijderen?"
+        data-confirm-text="Je account en al je gegevens worden definitief verwijderd. Dit kun je niet ongedaan maken."
+        data-confirm-button="Account verwijderen"
     >
         @csrf
         @method('DELETE')

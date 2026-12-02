@@ -4,7 +4,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Abonnement',
         'title' => 'Kies je abonnement',
         'text' => 'Je kunt 14 dagen starten zonder betaalgegevens. Daarna kies je maandelijks of jaarlijks en verloopt de betaling via Mollie.',
     ])

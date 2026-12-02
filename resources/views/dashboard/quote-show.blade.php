@@ -24,7 +24,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Detail',
         'title' => $quote->title,
         'text' => 'Referentie '.$quote->reference.' voor '.$quote->client_name.' met contactpersoon '.$quote->client_contact_name.'.',
     ])

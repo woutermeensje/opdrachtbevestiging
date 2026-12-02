@@ -4,7 +4,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Beheer',
         'title' => 'Opdrachtbevestigingen',
         'text' => 'Hier verzamel je alle verzonden, concept- en afgeronde opdrachtbevestigingen op één plek.',
     ])

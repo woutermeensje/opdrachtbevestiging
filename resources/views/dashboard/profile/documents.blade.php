@@ -8,7 +8,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Profiel',
         'title' => 'Documenten',
         'text' => 'Beheer je algemene voorwaarden voor nieuwe opdrachtbevestigingen.',
     ])

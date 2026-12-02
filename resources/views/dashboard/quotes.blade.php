@@ -4,7 +4,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Beheer',
         'title' => 'Mijn offertes',
         'text' => 'Hier verzamel je alle verzonden, concept- en afgeronde offertes op één plek.',
     ])

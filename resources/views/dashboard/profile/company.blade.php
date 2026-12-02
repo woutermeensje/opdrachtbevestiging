@@ -8,7 +8,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Profiel',
         'title' => 'Bedrijfsgegevens',
         'text' => 'Beheer de bedrijfs- en adresgegevens die op je opdrachtbevestigingen worden gebruikt.',
     ])

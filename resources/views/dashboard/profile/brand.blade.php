@@ -10,7 +10,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Profiel',
         'title' => 'Logo & Huisstijl',
         'text' => 'Beheer je logo en de kleuren van je huisstijl.',
     ])

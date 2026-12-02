@@ -1260,3 +1260,63 @@ document.querySelectorAll('[data-ai-toolkit]').forEach((panel) => {
         }
     });
 });
+
+// Bevestigingsvenster voor acties die je niet ongedaan kunt maken (styles.md § 10).
+// Gebruik: <form data-confirm-title="..." data-confirm-text="..." data-confirm-button="...">
+let confirmDialog = null;
+
+const getConfirmDialog = () => {
+    if (confirmDialog) {
+        return confirmDialog;
+    }
+
+    confirmDialog = document.createElement('dialog');
+    confirmDialog.className = 'confirm-dialog';
+    confirmDialog.innerHTML = `
+        <h2 class="confirm-dialog-title"></h2>
+        <p class="confirm-dialog-text"></p>
+        <div class="confirm-dialog-actions">
+            <button type="button" class="btn btn-secondary" data-confirm-cancel>Annuleren</button>
+            <button type="button" class="btn btn-danger-solid" data-confirm-accept></button>
+        </div>
+    `;
+
+    confirmDialog.querySelector('[data-confirm-cancel]').addEventListener('click', () => confirmDialog.close());
+
+    // Klik naast het venster sluit het.
+    confirmDialog.addEventListener('click', (event) => {
+        if (event.target === confirmDialog) {
+            confirmDialog.close();
+        }
+    });
+
+    document.body.appendChild(confirmDialog);
+
+    return confirmDialog;
+};
+
+document.querySelectorAll('form[data-confirm-title]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        if (form.dataset.confirmed === 'true') {
+            return;
+        }
+
+        event.preventDefault();
+
+        const dialog = getConfirmDialog();
+        const acceptButton = dialog.querySelector('[data-confirm-accept]');
+
+        dialog.querySelector('.confirm-dialog-title').textContent = form.dataset.confirmTitle;
+        dialog.querySelector('.confirm-dialog-text').textContent = form.dataset.confirmText || '';
+        acceptButton.textContent = form.dataset.confirmButton || 'Bevestigen';
+
+        acceptButton.onclick = () => {
+            form.dataset.confirmed = 'true';
+            dialog.close();
+            form.submit();
+        };
+
+        dialog.showModal();
+        dialog.querySelector('[data-confirm-cancel]').focus();
+    });
+});

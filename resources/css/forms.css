@@ -2,49 +2,54 @@
    FORMS
 ================================ */
 
+/* Zie styles.md § 4. */
 .form-title {
-    margin: 0 0 0.35rem;
+    margin: 0 0 6px;
     font-family: var(--font-heading);
-    font-size: 1.6rem;
+    font-size: 24px;
+    font-weight: 600;
     color: var(--color-text);
     letter-spacing: 0;
-    line-height: 1.15;
+    line-height: 1.25;
 }
 
 .form-subtitle {
-    margin: 0 0 1.4rem;
+    margin: 0 0 24px;
     font-family: var(--font-text);
     font-size: 15px;
     color: var(--color-text-soft);
-    line-height: 1.55;
+    line-height: 1.6;
 }
 
 label {
     display: block;
-    margin-bottom: 0.45rem;
+    margin-bottom: 6px;
     color: var(--color-text);
     font-family: var(--font-ui);
-    font-size: 0.92rem;
-    font-weight: 700;
-    line-height: 1.25;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
 }
 
 input,
 textarea,
 select {
     width: 100%;
-    background: var(--field-bg);
+    min-height: 40px;
+    margin-bottom: 20px;
+    padding: 10px 12px;
     border: 1px solid var(--field-border);
     border-radius: var(--radius-default);
-    padding: 0.4rem 0.6rem;
-    margin-bottom: 1rem;
-    font-size: 0.875rem;
-    font-family: var(--font-text);
+    background: var(--field-bg);
     color: var(--color-text);
-    outline: none;
+    font-family: var(--font-text);
+    font-size: 15px;
+    font-weight: 400;
     line-height: 1.4;
-    min-height: 36px;
-    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.15s ease;
 }
 
 input:hover,
@@ -57,16 +62,52 @@ input:focus,
 textarea:focus,
 select:focus {
     border-color: var(--field-focus);
-    box-shadow: var(--field-shadow-focus);
+    box-shadow: none;
+}
+
+input[readonly],
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background: var(--color-surface-muted);
+    color: var(--color-text-soft);
+}
+
+input[readonly]:hover,
+input[readonly]:focus {
+    border-color: var(--field-border);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+input[type='file'] {
+    padding: 8px 12px;
+    cursor: pointer;
 }
 
 input::placeholder,
 textarea::placeholder {
     color: var(--color-text-subtle);
+    opacity: 1;
 }
 
 select {
     cursor: pointer;
+}
+
+.label-optional {
+    margin-left: 4px;
+    color: var(--color-text-subtle);
+    font-weight: 400;
 }
 
 /* Hex-kleurveld: tekstinvoer met kleurstaal-preview */
@@ -141,15 +182,10 @@ select {
     gap: 1rem;
 }
 
-.dashboard-panel.dashboard-create-side-panel p {
-    color: var(--color-text-subtle);
-    font-size: 0.88rem;
-    line-height: 1.6;
-}
-
+.dashboard-panel.dashboard-create-side-panel p,
 .dashboard-create-side-column .dashboard-panel p {
-    color: var(--color-text-subtle);
-    font-size: 0.88rem;
+    color: var(--color-text-soft);
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -211,7 +247,7 @@ select {
     margin: 0;
     font-family: var(--font-heading);
     font-size: 20px;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .confirmation-edit-panel-close {
@@ -232,7 +268,7 @@ select {
     color: var(--color-primary);
     font-family: var(--font-ui);
     font-size: 0.8rem;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .confirmation-edit-panel-grid {
@@ -310,7 +346,7 @@ select {
     cursor: pointer;
     font-family: var(--font-ui);
     font-size: 0.95rem;
-    font-weight: 800;
+    font-weight: 600;
     list-style: none;
 }
 
@@ -325,7 +361,7 @@ select {
     top: 50%;
     color: var(--color-primary);
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: 600;
     transform: translateY(-50%);
 }
 
@@ -348,7 +384,7 @@ select {
 .confirmation-ai-inline h3 {
     margin: 0 0 0.75rem;
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .confirmation-ai-inline textarea {
@@ -380,7 +416,7 @@ select {
     margin-top: 0;
     color: var(--color-text);
     font-family: var(--font-heading);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.24;
     letter-spacing: 0;
 }
@@ -454,7 +490,7 @@ select {
 :where(.confirmation-document-rich, .dashboard-rich-content) li::marker {
     color: var(--color-primary);
     font-family: var(--font-ui);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 :where(.confirmation-document-rich, .dashboard-rich-content) ul li::marker {
@@ -506,7 +542,7 @@ select {
     color: var(--color-primary);
     font-family: var(--font-ui);
     font-size: 0.95rem;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .ai-check-summary {
@@ -550,7 +586,7 @@ select {
     color: var(--color-text-soft);
     font-family: var(--font-ui);
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1;
 }
 
@@ -622,7 +658,7 @@ select {
 .signature-canvas:focus {
     border-color: var(--color-primary);
     outline: none;
-    box-shadow: var(--focus-ring);
+    box-shadow: none;
 }
 
 .signature-canvas.is-invalid {
@@ -694,7 +730,7 @@ select {
     cursor: pointer;
     font-family: var(--font-ui);
     font-size: 1.04rem;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.25;
     list-style: none;
 }
@@ -710,7 +746,7 @@ select {
     top: 50%;
     color: var(--color-primary);
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1;
     transform: translateY(-50%);
 }
@@ -780,7 +816,7 @@ select {
 /* Focus-ring om het hele veld (toolbar + tekstblok), niet alleen om
    de .ql-container. */
 .quill-field:focus-within {
-    box-shadow: var(--focus-ring);
+    box-shadow: none;
 }
 
 .quill-field .ql-editor {
@@ -804,7 +840,7 @@ select {
 .quill-field .ql-editor h3 {
     color: var(--color-text);
     font-family: var(--font-heading);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.24;
     letter-spacing: 0;
 }
@@ -852,7 +888,7 @@ select {
     color: var(--color-text);
     font-family: var(--font-ui);
     font-size: 0.92rem;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.3;
 }
 
@@ -903,7 +939,7 @@ select {
 .quill-field .ql-editor li > .ql-ui::before {
     color: var(--color-primary);
     font-family: var(--font-ui);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.75;
 }
 
@@ -1057,7 +1093,7 @@ select {
 }
 
 .quill-field.is-invalid {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 14%, transparent);
+    box-shadow: none;
 }
 
 .quill-field .ql-snow.ql-toolbar button:hover,
@@ -1130,7 +1166,7 @@ select {
     border-radius: var(--radius-pill);
     background: var(--color-bg-white);
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: 600;
     flex-shrink: 0;
 }
 
@@ -1152,20 +1188,25 @@ select {
 .grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.8rem;
+    column-gap: 18px;
 }
 
 .grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.8rem;
+    column-gap: 18px;
 }
 
 .grid-kvk {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.8rem;
+    column-gap: 10px;
     align-items: end;
+    margin-bottom: 20px;
+}
+
+.grid-kvk input {
+    margin-bottom: 0;
 }
 
 /* -------------------------------
@@ -1207,7 +1248,7 @@ select {
 .form-row > label {
     display: flex;
     align-items: center;
-    min-height: 36px;
+    min-height: 40px;
     margin-bottom: 0;
 }
 
@@ -1301,8 +1342,9 @@ select {
 }
 
 .form-help {
-    margin: -0.1rem 0 0.9rem;
-    font-size: 0.88rem;
+    margin: -16px 0 20px;
+    font-size: 13px;
+    line-height: 1.45;
     color: var(--color-text-subtle);
 }
 
@@ -1317,41 +1359,45 @@ select {
 .actions {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 0.5rem;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
 }
 
 .actions-end {
     justify-content: flex-end;
 }
 
+/* Primaire knop rechts, Annuleren/Terug direct links ervan (styles.md § 3). */
 .actions-split {
-    justify-content: space-between;
+    justify-content: flex-end;
 }
 
 .dashboard-list-actions {
     margin-bottom: 1rem;
 }
 
+/* Meldingen boven een formulier: zie styles.md § 7 */
 .errors {
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    color: var(--color-danger);
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--notice-error-border);
     border-radius: var(--radius-default);
-    padding: 0.8rem;
-    margin-bottom: 1rem;
-    font-size: 0.92rem;
+    background: var(--notice-error-bg);
+    color: var(--notice-error-text);
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 .form-status {
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    color: var(--color-success-text);
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--notice-success-border);
     border-radius: var(--radius-default);
-    padding: 0.8rem;
-    margin-bottom: 1rem;
-    font-size: 0.92rem;
+    background: var(--notice-success-bg);
+    color: var(--notice-success-text);
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 @media (max-width: 800px) {
@@ -1424,5 +1470,11 @@ select {
     .dashboard-create-side-column,
     .dashboard-create-side-panel {
         position: static;
+    }
+}
+
+@media (max-width: 800px) {
+    .grid-kvk {
+        row-gap: 10px;
     }
 }

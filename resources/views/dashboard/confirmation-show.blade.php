@@ -20,7 +20,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Opdrachtbevestiging',
         'title' => $confirmation->title,
         'text' => 'Referentie '.$confirmation->reference.' voor '.$confirmation->client_name.'.',
     ])
@@ -135,7 +134,9 @@
                             method="POST"
                             action="{{ route('dashboard.confirmations.retract', $confirmation) }}"
                             class="dashboard-action-form"
-                            onsubmit="return confirm('Weet je zeker dat je deze opdrachtbevestiging wilt intrekken?');"
+                            data-confirm-title="Opdrachtbevestiging intrekken?"
+                            data-confirm-text="De opdrachtgever kan deze opdrachtbevestiging daarna niet meer akkoord bevestigen."
+                            data-confirm-button="Intrekken"
                         >
                             @csrf
                             <button type="submit" class="btn btn-danger">Intrekken</button>

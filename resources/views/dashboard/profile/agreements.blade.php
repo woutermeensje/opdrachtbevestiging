@@ -9,7 +9,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Profiel',
         'title' => 'Basis afspraken',
         'text' => 'Beheer vaste afspraken en standaard specificaties voor nieuwe opdrachtbevestigingen.',
     ])

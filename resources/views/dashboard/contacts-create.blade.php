@@ -8,7 +8,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Opdrachtgevers',
         'title' => $isEditing ? 'Opdrachtgever bewerken' : 'Opdrachtgever toevoegen',
         'text' => $isEditing
             ? 'Wijzig de bedrijfs-, adres- en contactgegevens van deze opdrachtgever.'

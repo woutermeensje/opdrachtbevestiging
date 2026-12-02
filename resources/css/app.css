@@ -80,6 +80,23 @@
   --color-danger-border: #dedede;
   --nav-bg: #FBFAF8;
 
+  /* Stijlboek (styles.md): statusbadges, meldingen, verwijderen */
+  --color-danger-bg: #FEF2F2;
+  --color-field-border-hover: #BFBFBF;
+
+  --status-concept-text: #475569;     --status-concept-bg: #F1F5F9;
+  --status-sent-text: #1D4ED8;        --status-sent-bg: #EFF6FF;
+  --status-viewed-text: #B45309;      --status-viewed-bg: #FFFBEB;
+  --status-signed-text: #15803D;      --status-signed-bg: #F0FDF4;
+  --status-closed-text: #B91C1C;      --status-closed-bg: #FEF2F2;
+
+  --notice-success-border: #BBE5C8;   --notice-success-bg: #F0FAF3;   --notice-success-text: #1F7A46;
+  --notice-info-border: #C9D9E5;      --notice-info-bg: #F3F7FA;      --notice-info-text: #2F5F80;
+  --notice-warning-border: #F3D9A4;   --notice-warning-bg: #FFFAEB;   --notice-warning-text: #92400E;
+  --notice-error-border: rgba(239, 68, 68, .35); --notice-error-bg: rgba(239, 68, 68, .08); --notice-error-text: #7F1D1D;
+
+  --shadow-floating: 0 4px 12px rgba(0, 0, 0, .06);
+
   /* Radius */
   --radius-sm: 6px;
   --radius-md: 5px;
@@ -110,7 +127,7 @@
   --border-default: 1px solid var(--color-border);
   --field-bg: #ffffff;
   --field-border: var(--color-border);
-  --field-border-hover: #bfbfbf;
+  --field-border-hover: var(--color-field-border-hover);
   --field-focus: var(--color-primary);
   --field-shadow-focus: var(--focus-ring);
 }

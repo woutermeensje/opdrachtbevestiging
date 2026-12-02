@@ -4,7 +4,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Overzicht',
         'title' => 'Dashboard',
         'text' => 'Welkom terug. Kies links een onderdeel om nieuwe opdrachtbevestigingen te maken of bestaande dossiers te beheren.',
     ])
@@ -37,7 +36,7 @@
             'title' => 'Snelle start',
             'slot' => '
                 <p>Voeg eerst een opdrachtgever toe. Daarna kun je een nieuwe opdrachtbevestiging aanmaken en als volledige e-mailtekst versturen.</p>
-                <p><a href="'.e(route('dashboard.contacts.create')).'" class="btn btn-primary">Opdrachtgever toevoegen</a></p>
+                <p><a href="'.e(route('dashboard.contacts.create')).'" class="btn btn-secondary">Opdrachtgever toevoegen</a></p>
             ',
         ])
 

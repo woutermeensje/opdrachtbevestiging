@@ -33,7 +33,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Aanmaken',
         'title' => 'Nieuwe opdrachtbevestiging',
         'text' => 'Begin met de visuele opdrachtbevestiging en vul daarna gericht de relatie en inhoud aan.',
     ])

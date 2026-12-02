@@ -4,7 +4,6 @@
 
 @section('content')
     @include('partials.dashboard.page-header', [
-        'eyebrow' => 'Aanmaken',
         'title' => 'Nieuwe offerte',
         'text' => 'Kies een opgeslagen opdrachtgever uit je contacten en stel daarna de offerte op.',
     ])
